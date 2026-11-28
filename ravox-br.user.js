@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ravox BR
 // @namespace    vertice.personal
-// @version      3.3.0
+// @version      3.3.3
 // @description  Ravox BR — interface personalizada para o YouTube.
 // @author       Tw0nin3
 // @license      GPL-3.0-or-later
@@ -31,7 +31,7 @@
   // and their playback toggles fight — which presents as bugs that "survive"
   // every fix because the old copy is still doing the old thing. The version
   // line also ends the guessing about which build a browser actually runs.
-  const RAVOX_VERSION = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '3.3.0';
+  const RAVOX_VERSION = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '3.3.3';
   if (window.__ravoxBooted) {
     console.warn('[Ravox BR] v' + RAVOX_VERSION + ': another copy (v' + window.__ravoxBooted + ') is already running on this page — this one is NOT starting. Remove duplicate userscripts.');
     return;
@@ -828,6 +828,27 @@
       "Limpar trecho A–B",
       "Borrar tramo A–B"
     ],
+    "Sort by: Relevance": ["Ordenar por: Relevância", "Ordenar por: Relevancia"],
+    "Sort by: Upload date": ["Ordenar por: Data de envio", "Ordenar por: Fecha de subida"],
+    "Sort by: View count": ["Ordenar por: Visualizações", "Ordenar por: Visualizaciones"],
+    "Sort by: Rating": ["Ordenar por: Avaliação", "Ordenar por: Valoración"],
+    "Upload date: Any": ["Data de envio: Qualquer data", "Fecha de subida: Cualquier fecha"],
+    "Upload date: Last hour": ["Data de envio: Última hora", "Fecha de subida: Última hora"],
+    "Upload date: Today": ["Data de envio: Hoje", "Fecha de subida: Hoy"],
+    "Upload date: This week": ["Data de envio: Esta semana", "Fecha de subida: Esta semana"],
+    "Upload date: This month": ["Data de envio: Este mês", "Fecha de subida: Este mes"],
+    "Upload date: This year": ["Data de envio: Este ano", "Fecha de subida: Este año"],
+    "Duration: Any": ["Duração: Qualquer duração", "Duración: Cualquier duración"],
+    "Duration: Under 4 min": ["Duração: Menos de 4 min", "Duración: Menos de 4 min"],
+    "Duration: 4-20 min": ["Duração: De 4 a 20 min", "Duración: De 4 a 20 min"],
+    "Duration: Over 20 min": ["Duração: Mais de 20 min", "Duración: Más de 20 min"],
+    "Expand sidebar": ["Expandir barra lateral", "Expandir barra lateral"],
+    "Collapse sidebar": ["Recolher barra lateral", "Contraer barra lateral"],
+    "Loading notifications…": ["Carregando notificações…", "Cargando notificaciones…"],
+    "No notifications": ["Nenhuma notificação", "No hay notificaciones"],
+    "Could not load notifications": ["Não foi possível carregar as notificações", "No se pudieron cargar las notificaciones"],
+    "Notifications": ["Notificações", "Notificaciones"],
+    "Clear search": ["Limpar busca", "Borrar búsqueda"],
     "Audio": [
       "Áudio",
       "Audio"
@@ -1728,8 +1749,8 @@
         position-anchor: --search-anchor;
         position: fixed;
         top: calc(anchor(bottom) + 6px);
-        left: anchor(left);
-        right: auto;
+        left: auto;
+        right: anchor(right);
         width: anchor-size(width);
       }
     }
@@ -1814,8 +1835,8 @@
         position-anchor: --acct-anchor;
         position: fixed;
         top: calc(anchor(bottom) + 8px);
-        left: anchor(left);
-        right: auto;
+        left: auto;
+        right: anchor(right);
       }
     }
     #itube .acct-head {
@@ -2071,9 +2092,96 @@
       overscroll-behavior: contain;
       padding: 24px;
     }
+    #itube .main-column {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+    #itube .top-search {
+      display: flex;
+      justify-content: center;
+      padding: 8px 16px;
+      position: relative;
+      z-index: 5;
+    }
+    #itube .main-column .top-search .search-wrap,
+    #itube .main-column .top-search .search-wrap.expanded {
+      display: block;
+      position: relative;
+      inset: auto;
+      width: min(100%, 640px);
+      flex: 0 1 640px;
+    }
+    #itube .top-search .search {
+      width: 100%;
+      box-sizing: border-box;
+      height: 40px;
+      border-radius: 20px;
+    }
+    #itube .top-search .search { padding-inline-end: 44px; }
+    #itube .clear-search {
+      position: absolute;
+      inset-inline-end: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      font-size: 22px;
+      cursor: pointer;
+    }
+    #itube .clear-search:hover { background: var(--hover); }
+    #itube .search:placeholder-shown + .clear-search { display: none; }
+    #itube .main-column .top-search {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 640px) minmax(0, 1fr);
+      align-items: center;
+    }
+    #itube .top-search .search-wrap { grid-column: 2; }
+    #itube .top-search .hd-right { display: flex; justify-self: end; }
+    #itube .hd-bell {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--text);
+    }
+    #itube .hd-bell { background: transparent; border: 0; padding: 0; cursor: pointer; }
+    #itube .notice-panel {
+      position: absolute; top: 100%; right: 8px; z-index: 10;
+      width: min(380px, calc(100% - 16px)); max-height: 65vh; overflow: auto;
+      box-sizing: border-box; padding: 16px; background: var(--raised);
+      color: var(--text); border: 1px solid var(--hairline); border-radius: 12px;
+    }
+    #itube .notice-panel[hidden] { display: none; }
+    #itube .notice-panel strong { display: block; margin-bottom: 12px; }
+    #itube .notice-row { display: block; padding: 10px 0; color: inherit; border-top: 1px solid var(--hairline); }
+    #itube .hd-bell:hover { background: var(--hover); }
+    #itube .hd-bell[hidden] { display: none; }
+    @media (max-width: 1140px) {
+      #itube .main-column .top-search { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+      #itube .top-search .search-wrap { grid-column: 1; justify-self: center; }
+    }
+    #itube .main-column > .content { min-height: 0; height: auto; }
     #itube .content > * {
       width: 100%;
     }
+    #itube .home-topics {
+      display: flex; gap: 10px; overflow-x: auto; scrollbar-width: thin;
+      padding: 2px 0 10px; margin-bottom: 6px;
+    }
+    #itube .home-topics button {
+      flex: none; border: 0; border-radius: 8px; padding: 7px 13px;
+      font: inherit; font-weight: 600; color: var(--text); background: var(--raised);
+      cursor: pointer;
+    }
+    #itube .home-topics button[aria-pressed="true"] { color: var(--raised); background: var(--text); }
     #itube .section-heading {
       font-size: 18px;
       font-weight: 600;
@@ -2398,6 +2506,25 @@
       font-size: 12.5px;
       color: var(--dim);
       font-variant-numeric: tabular-nums;
+    }
+    #itube .c-footer {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    #itube .c-footer .c-chan {
+      min-width: 0;
+      margin-top: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    #itube .c-footer .c-published {
+      margin: 0 0 0 auto;
+      text-align: right;
+      flex-shrink: 0;
+      max-width: 55%;
     }
     #itube .sk-line {
       height: 12px;
@@ -4459,12 +4586,20 @@
       transition: opacity 200ms ease, visibility 0s linear 200ms;
     }
     #itube-stage.show #itube-bar,
-    #itube-bar:focus-within {
+    #itube-bar:has(:focus-visible) {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
       transition: opacity 120ms ease;
     }
+    #itube-stage.controls-idle > :is(#itube-tools, #itube-sound, #itube-transport, #itube-viewer, #itube-bar) {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    #itube-stage.controls-idle > :is(#itube-tools, #itube-sound, #itube-transport, #itube-viewer, #itube-bar) * {
+      pointer-events: none !important;
+    }
+    #itube-stage.controls-idle, #itube-stage.controls-idle video { cursor: none !important; }
     /* Floating control capsules — Apple's transport grammar. They share
        #itube-bar's visibility so the whole chrome fades as one unit, and they
        sit ON video, which is why the light theme leaves them dark (see the
@@ -4488,10 +4623,10 @@
     #itube-stage.show #itube-sound,
     #itube-stage.show #itube-viewer,
     #itube-stage.show #itube-transport,
-    #itube-tools:focus-within,
-    #itube-sound:focus-within,
-    #itube-viewer:focus-within,
-    #itube-transport:focus-within {
+    #itube-tools:has(:focus-visible),
+    #itube-sound:has(:focus-visible),
+    #itube-viewer:has(:focus-visible),
+    #itube-transport:has(:focus-visible) {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
@@ -6817,22 +6952,22 @@
     || null
   );
 
-  const getPublished = (node) => node?.publishedTimeText?.simpleText || null;
+  const getPublished = (node) => node?.publishedTimeText?.simpleText || node?.publishedTimeText?.runs?.map(run => run.text).join('') || null;
 
   // Lockup metadata rows come pre-localized; match the same locales
   // parseRelativeTime handles (en/de/uk/ru) or the rows misfile — the view
   // count would land in the channel slot on any non-English UI.
-  const LOCKUP_VIEWS_RE = /views?|watching|aufrufe|zuschauer|перегляд|просмотр|глядач|зрител/i;
+  const LOCKUP_VIEWS_RE = /visualizaç(?:ão|ões)|visualizaciones|vistas\b|views?|watching|aufrufe|zuschauer|перегляд|просмотр|глядач|зрител/i;
 
   /** @type {[RegExp, number][]} */
   const RELATIVE_TIME_UNITS = [
-    [/second|секунд|sekunde/, 1],
-    [/minute|хвилин|минут/, 60],
-    [/hour|годин|час|stunde/, 3600],
-    [/week|тижд|недел|woche/, 604800],
-    [/day|день|дні|днів|дня|дней|tag/, 86400],
-    [/month|місяц|месяц|monat/, 2592000],
-    [/year|рік|рок|год|лет|jahr/, 31536000],
+    [/\bsegundos?\b|second|секунд|sekunde/, 1],
+    [/\bminutos?\b|minute|хвилин|минут/, 60],
+    [/\bhoras?\b|hour|годин|час|stunde/, 3600],
+    [/\bsemanas?\b|week|тижд|недел|woche/, 604800],
+    [/\bd[ií]as?\b|day|день|дні|днів|дня|дней|tag/, 86400],
+    [/\b(?:mês|meses|mes)\b|month|місяц|месяц|monat/, 2592000],
+    [/\ba[nñ]os?\b|year|рік|рок|год|лет|jahr/, 31536000],
   ];
 
   const parseRelativeTime = (text) => {
@@ -6848,7 +6983,7 @@
     let value;
     if (numMatch) {
       value = parseFloat(numMatch[1].replace(',', '.'));
-    } else if (/\ban?\b|\bein(?:e[mrs]?)?\b/.test(lower)) {
+    } else if (/\b(?:um|uma|un|una)\b|\ban?\b|\bein(?:e[mrs]?)?\b/.test(lower)) {
       value = 1;
     } else {
       return null;
@@ -7636,8 +7771,20 @@
     const chan = createChannelLink(item, 'c-chan');
     const meta = document.createElement('div');
     meta.className = 'c-meta';
-    meta.textContent = [item.views, item.published].filter(Boolean).join(' · ');
-    a.append(link, thumbWrap, title, chan, meta);
+    const footer = document.createElement('div');
+    footer.className = 'c-footer';
+    footer.appendChild(chan);
+    if (item.published) {
+      const published = document.createElement('span');
+      published.className = 'c-meta c-published';
+      published.textContent = item.published;
+      footer.appendChild(published);
+    }
+    a.append(link, thumbWrap, title, footer);
+    if (item.views) {
+      meta.textContent = item.views;
+      a.appendChild(meta);
+    }
     return a;
   };
 
@@ -8169,7 +8316,18 @@
     if (!searchWrap.contains(/** @type {Node} */ (e.target))) { hideSuggestions(); searchWrap.classList.remove('expanded'); }
   });
 
-  searchWrap.append(searchIcon, search, suggestEl);
+  const clearSearch = document.createElement('button');
+  clearSearch.type = 'button';
+  clearSearch.className = 'clear-search';
+  clearSearch.textContent = '×';
+  clearSearch.setAttribute('aria-label', vt('Clear search'));
+  clearSearch.title = vt('Clear search');
+  clearSearch.addEventListener('click', () => {
+    search.value = '';
+    search.focus();
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  searchWrap.append(searchIcon, search, clearSearch, suggestEl);
 
   const railSearchBtn = document.createElement('button');
   railSearchBtn.type = 'button';
@@ -8195,7 +8353,7 @@
     const collapsed = !railWideQuery.matches || railUserCollapsed();
     root.classList.toggle('rail-collapsed', collapsed);
     railToggleBtn.setAttribute('aria-expanded', String(!collapsed));
-    const label = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+    const label = vt(collapsed ? 'Expand sidebar' : 'Collapse sidebar');
     railToggleBtn.title = label;
     railToggleBtn.setAttribute('aria-label', label);
   };
@@ -8235,7 +8393,72 @@
   avatarImg.className = 'hd-avatar-img';
   avatarImg.alt = '';
   avatar.appendChild(avatarImg);
-  hdRight.append(avatar);
+  const bell = document.createElement('button');
+  bell.className = 'hd-bell';
+  bell.type = 'button';
+
+
+  bell.title = vt('Notifications');
+  bell.setAttribute('aria-label', bell.title);
+  const bellIcon = icon([['path', {
+    fill: 'none', stroke: 'currentColor', 'stroke-width': '1.2',
+    d: 'M3 11.5h10l-1.5-2V6a3.5 3.5 0 0 0-7 0v3.5z M6.7 13a1.5 1.5 0 0 0 2.6 0',
+  }]]);
+  bellIcon.setAttribute('width', '24');
+  bellIcon.setAttribute('height', '24');
+  bellIcon.setAttribute('aria-hidden', 'true');
+  bell.appendChild(bellIcon);
+  const noticePanel = document.createElement('section');
+  noticePanel.className = 'notice-panel';
+  noticePanel.id = 'ravox-notifications';
+  noticePanel.hidden = true;
+  noticePanel.setAttribute('aria-label', bell.title);
+  bell.setAttribute('aria-controls', noticePanel.id);
+  bell.setAttribute('aria-expanded', 'false');
+  const noticeHeading = document.createElement('strong');
+  noticeHeading.textContent = bell.title;
+  const noticeList = document.createElement('div');
+  noticeList.setAttribute('aria-live', 'polite');
+  noticePanel.append(noticeHeading, noticeList);
+  hdRight.append(bell, avatar, noticePanel);
+  let noticeRequest = 0;
+  const closeNotices = () => {
+    noticeRequest++;
+    noticePanel.hidden = true;
+    bell.setAttribute('aria-expanded', 'false');
+  };
+  bell.addEventListener('click', async () => {
+    if (!noticePanel.hidden) { closeNotices(); return; }
+    closeAcctMenu();
+    noticePanel.hidden = false;
+    bell.setAttribute('aria-expanded', 'true');
+    noticeList.textContent = vt('Loading notifications…');
+    const ticket = ++noticeRequest;
+    const data = await innertube('notification/get_notification_menu', {});
+    if (ticket !== noticeRequest) return;
+    const items = document.createDocumentFragment();
+    walk(data, node => {
+      const n = node.notificationRenderer;
+      if (!n) return;
+      const message = n.shortMessage?.simpleText || n.shortMessage?.runs?.map(r => r.text).join('');
+      if (!message) return;
+      const id = n.navigationEndpoint?.watchEndpoint?.videoId;
+      const row = document.createElement(id ? 'a' : 'div');
+      if (id) row.href = '/watch?v=' + encodeURIComponent(id);
+      row.className = 'notice-row';
+      row.textContent = [message, textOf(n.sentTimeText)].filter(Boolean).join(' · ');
+      items.appendChild(row);
+    });
+    if (items.childNodes.length) noticeList.replaceChildren(items);
+    else noticeList.textContent = vt(data && !data.error ? 'No notifications' : 'Could not load notifications');
+  });
+  document.addEventListener('click', e => {
+    if (!noticePanel.hidden && !bell.contains(e.target) && !noticePanel.contains(e.target)) closeNotices();
+  }, true);
+  noticeList.addEventListener('click', e => { if (e.target.closest('a')) closeNotices(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !noticePanel.hidden) { closeNotices(); bell.focus(); }
+  });
 
   const acctMenu = document.createElement('div');
   acctMenu.className = 'acct-menu';
@@ -8378,6 +8601,7 @@
   const syncAccount = () => {
     const out = loggedOut();
     sidebarSignInRow.style.display = out ? '' : 'none';
+    bell.hidden = out;
     avatar.style.display = out ? 'none' : '';
     if (out) closeAcctMenu();
     if (!out) idle(loadAccount);
@@ -8408,13 +8632,13 @@
   powerToggle.appendChild(powerKnob);
   powerToggle.addEventListener('click', () => setItubeOff(true));
   hdLeft.appendChild(powerToggle);
-  hdLeft.appendChild(hdRight);
-  hdLeft.appendChild(railSearchBtn);
+
+
   hdLeft.appendChild(railToggleBtn);
 
   const sidebarHead = document.createElement('div');
   sidebarHead.className = 'sidebar-head';
-  sidebarHead.append(hdLeft, sidebarSignInRow, searchWrap);
+  sidebarHead.append(hdLeft, sidebarSignInRow);
   nav.appendChild(sidebarHead);
 
   const NAV_ITEMS = [
@@ -9856,7 +10080,13 @@
 
   const body = document.createElement('div');
   body.className = 'body';
-  body.append(nav, content);
+  const mainColumn = document.createElement('div');
+  mainColumn.className = 'main-column';
+  const searchBar = document.createElement('div');
+  searchBar.className = 'top-search';
+  searchBar.append(searchWrap, hdRight);
+  mainColumn.append(searchBar, content);
+  body.append(nav, mainColumn);
 
   root.append(body, fbToast);
 
@@ -10389,7 +10619,41 @@
     }
   };
 
-  const mountHome = (cacheEntry) => {
+    const mountHome = (cacheEntry, selected = cacheEntry?.homeTopic || '', topics = cacheEntry?.homeTopics || []) => {
+    let disposeChild = null;
+    const bar = document.createElement('div');
+    bar.className = 'home-topics';
+    const drawTopics = () => {
+      bar.replaceChildren();
+      const all = verticeLanguage === 'pt-BR' ? 'Tudo' : verticeLanguage === 'es' ? 'Todo' : 'All';
+      for (const { label, token } of [{ label: all, token: '' }, ...topics]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.setAttribute('aria-pressed', String(selected === token));
+        button.onclick = () => {
+          if (selected === token) return;
+          const offset = bar.scrollLeft;
+          list.cleanup();
+          disposeChild = mountHome(null, token, topics);
+          const next = view.querySelector('.home-topics');
+          next.scrollLeft = offset;
+          next.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+        };
+        bar.appendChild(button);
+      }
+    };
+    const readTopics = data => {
+      const found = new Map();
+      walk(data, node => {
+        const chip = node.chipCloudChipRenderer;
+        const token = chip?.navigationEndpoint?.continuationCommand?.token;
+        const label = chip && runsText(chip.text);
+        if (label && token && !chip.isSelected) found.set(label, { label, token });
+      });
+      if (found.size) { topics = [...found.values()]; drawTopics(); }
+    };
+    drawTopics();
     const canUseInitialHome = !spaNav && !hadSpaNav;
     const heading = document.createElement('h2');
     heading.className = 'section-heading';
@@ -10449,6 +10713,12 @@
       // it would silently change playback, not just presentation.
       fetchMore: continuationFetcher('browse', extractHome),
       fetchInitial: async (seen) => {
+        if (selected) {
+          const data = await innertube('browse', { continuation: selected });
+          if (heading.parentNode !== view || !data) return null;
+          const items = extractHome(data, seen);
+          return { items, token: findContinuationToken(data) };
+        }
         if (!newsChannels) {
           await Promise.race([newsReady, new Promise((resolve) => setTimeout(resolve, NEWS_WAIT_MS))]);
         }
@@ -10463,6 +10733,7 @@
           const data = await loadHome();
           if (heading.parentNode !== view) return null;
           if (!data) continue;
+          readTopics(data);
           const resumeItems = extractResumeItems(data, new Set(), thumbTarget(GRID_THUMB_W))
             .filter((item) => !isFeedFiltered(item));
           const candidateSeen = new Set(seen);
@@ -10512,7 +10783,7 @@
       eagerFirst: EAGER_THUMBS,
     });
 
-    view.replaceChildren(heading, list.container, list.spinner);
+    view.replaceChildren(bar, heading, list.container, list.spinner);
     if (cacheEntry) {
       cwItems = cacheEntry.resumeItems || [];
       renderContinueWatching(cwItems);
@@ -10524,9 +10795,9 @@
     } else {
       whenReady(() => list.loadInitial());
     }
-    activeListCache = { getState: () => ({ ...list.getState(), resumeItems: cwItems }) };
+    activeListCache = { getState: () => ({ ...list.getState(), resumeItems: cwItems, homeTopics: topics, homeTopic: selected }) };
 
-    return list.cleanup;
+    return () => { list.cleanup(); disposeChild?.(); };
   };
 
   const SEARCH_SORT_OPTIONS = [
@@ -10592,7 +10863,7 @@
     const makeFilterSelect = (options) => {
       const sel = document.createElement('select');
       sel.className = 'search-filter-select';
-      for (const [value, label] of options) sel.appendChild(new Option(label, value));
+      for (const [value, label] of options) sel.appendChild(new Option(vt(label), value));
       return sel;
     };
     const sortSelect = makeFilterSelect(SEARCH_SORT_OPTIONS);
@@ -14562,7 +14833,32 @@
       restoreUserVolume(p);
     };
 
-    let showBar = () => {};
+    let hideTimer;
+    const hideBar = () => {
+      stage.classList.remove('show');
+      stage.classList.add('controls-idle');
+      if (ui) {
+        ui.preview.style.display = 'none';
+        ui.pchapter.classList.remove('show');
+      }
+    };
+    const showBar = () => {
+      stage.classList.remove('controls-idle');
+      stage.classList.add('show');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hideBar, 3000);
+    };
+    let lastX, lastY;
+    stage.addEventListener('pointermove', e => {
+      if (e.clientX === lastX && e.clientY === lastY) return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      showBar();
+    }, { capture: true, passive: true });
+    stage.addEventListener('pointerdown', showBar, true);
+    stage.addEventListener('pointerup', showBar, true);
+    stage.addEventListener('focusin', showBar);
+    showBar();
     const wireBar = (p, video) => {
       ui.live.addEventListener('click', () => {
         const v = wired || video;
@@ -14617,41 +14913,7 @@
       applyTheaterInstant(theaterPref());
       setMediaSessionAvActions();
 
-      const isImmersive = () => theaterOn || !!(document.fullscreenElement || document.webkitFullscreenElement);
-      const IDLE_MS = 2800;
-      const IDLE_MS_IMMERSIVE = 3000;
-      let hideTimer = null;
-      showBar = () => {
-        stage.classList.add('show');
-        watchLeft.classList.remove('itube-cursor-hide');
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
-          if (wired && !wired.paused && !ui.bar.matches(':hover')) {
-            stage.classList.remove('show');
-            if (isImmersive()) watchLeft.classList.add('itube-cursor-hide');
-          }
-        }, isImmersive() ? IDLE_MS_IMMERSIVE : IDLE_MS);
-      };
-      // Ignore mousemove events that did not actually move the pointer.
-      // Hiding the chrome flips the floating capsules to visibility:hidden /
-      // pointer-events:none, and dropping an interactive element out of
-      // hit-testing under a stationary pointer synthesises a mousemove — which
-      // called showBar() straight back, so the bar could never stay hidden
-      // (and the cursor never hid in theater/fullscreen). Real movement always
-      // changes a coordinate; this synthetic one never does.
-      let lastMoveX = -1;
-      let lastMoveY = -1;
-      stage.addEventListener('mousemove', (e) => {
-        if (e.clientX === lastMoveX && e.clientY === lastMoveY) return;
-        lastMoveX = e.clientX;
-        lastMoveY = e.clientY;
-        showBar();
-      }, { passive: true });
-      stage.addEventListener('mouseleave', () => {
-        clearTimeout(hideTimer);
-        watchLeft.classList.remove('itube-cursor-hide');
-        if (wired && !wired.paused) stage.classList.remove('show');
-      }, { passive: true });
+
     };
 
     // Bind the transport listeners that live on the <video> ELEMENT (as
@@ -14670,7 +14932,6 @@
         reconcilePlayback(video, { suspended: miniHandoffPending });
         if (userWantsPaused() && !adActive) return;
         ui.play.replaceChildren(ICONS.pause());
-        showBar();
         updateMediaSessionMetadata();
       }, bound);
       video.addEventListener('loadedmetadata', () => {
@@ -14682,7 +14943,6 @@
       // left for a tick that may be up to 500ms away or never come.
       video.addEventListener('pause', () => {
         ui.play.replaceChildren(ICONS.play());
-        showBar();
         updateMediaSessionMetadata();
         reconcilePlayback(video, { suspended: miniHandoffPending });
       }, bound);

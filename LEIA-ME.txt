@@ -1,0 +1,8 @@
+Ravox BR 3.3.3
+
+Conteúdo:
+- ravox-br.user.js: arquivo para instalar no Violentmonkey ou Tampermonkey.
+- SHA256SUMS: código de verificação do arquivo.
+
+SHA-256 do ravox-br.user.js:
+e8c7ea2fb8b017894874cc6e9d2a6a10e22a9e411dcaf79588d6c31232c7a223
