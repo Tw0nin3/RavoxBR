@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ravox BR
 // @namespace    vertice.personal
-// @version      3.3.3
+// @version      3.3.4
 // @description  Ravox BR — interface personalizada para o YouTube.
 // @author       Tw0nin3
 // @license      GPL-3.0-or-later
@@ -31,7 +31,7 @@
   // and their playback toggles fight — which presents as bugs that "survive"
   // every fix because the old copy is still doing the old thing. The version
   // line also ends the guessing about which build a browser actually runs.
-  const RAVOX_VERSION = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '3.3.3';
+  const RAVOX_VERSION = (typeof GM_info !== 'undefined' && GM_info?.script?.version) || '3.3.4';
   if (window.__ravoxBooted) {
     console.warn('[Ravox BR] v' + RAVOX_VERSION + ': another copy (v' + window.__ravoxBooted + ') is already running on this page — this one is NOT starting. Remove duplicate userscripts.');
     return;
@@ -8287,6 +8287,20 @@
   });
 
   search.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && suggestItems.length) {
+      // YouTube uses Tab to accept the current suggestion instead of moving
+      // focus away from the search box. Use the highlighted row when the user
+      // navigated with the arrows, otherwise accept the first suggestion.
+      e.preventDefault();
+      const index = suggestIndex >= 0 ? suggestIndex : 0;
+      const completion = suggestItems[index];
+      if (typeof completion === 'string') {
+        search.value = completion;
+        search.setSelectionRange(completion.length, completion.length);
+        highlightSuggestion(index);
+      }
+      return;
+    }
     if (e.key === 'ArrowDown') {
       if (!suggestItems.length) return;
       e.preventDefault();

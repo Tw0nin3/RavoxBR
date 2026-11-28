@@ -1,4 +1,4 @@
-Ravox BR 3.3.3
+Ravox BR 3.3.4
 
 Conteúdo:
 - ravox-br.user.js: arquivo para instalar no Violentmonkey ou Tampermonkey.
