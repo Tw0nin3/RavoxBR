@@ -1,30 +1,79 @@
 # Ravox BR
 
-Interface personalizada para o YouTube. A versão 3.3.0 é distribuída como um userscript editável.
+Interface personalizada para assistir vídeos do YouTube com visual inspirado na experiência original, controles aprimorados e recursos adicionais.
 
-O endereço do projeto é [Tw0nin3/RavoxBR](https://github.com/Tw0nin3/RavoxBR). Baixe `ravox-br.user.js` nos [Releases do projeto](https://github.com/Tw0nin3/RavoxBR/releases).
+## Versão atual
 
-## Novidades da versão 3.3.0
+3.3.4
 
-- Requisições com limite de tempo e cancelamento ao trocar de página ou vídeo.
-- Correções no SponsorBlock, nos metadados do player e nas sugestões de pesquisa.
-- Exportação, importação e restauração das configurações.
-- Diagnóstico copiável sem cookies, credenciais ou URLs privadas.
-- Recuperação para a interface original do YouTube após falhas graves.
-- Controle separado para o bloqueio de telemetria.
-- Reconhecimento correto de contagens brasileiras como “1,2 mil”, milhões e bilhões.
+## Recursos
 
-## Instalação e verificação
+- Interface personalizada para vídeos do YouTube
+- Tema escuro
+- Barra de pesquisa com sugestões
+- Autocompletar sugestões usando a tecla `Tab`
+- Navegação pelas sugestões com as setas do teclado
+- Controles personalizados do player
+- Ocultação automática dos controles após alguns segundos
+- Suporte para tela cheia
+- Controle de volume
+- Seleção de qualidade
+- Captura de imagem do vídeo
+- Picture-in-Picture
+- Modo teatro
+- Atalhos de teclado
+- Layout adaptado para diferentes tamanhos de tela
+- Menu lateral personalizado
+- Histórico, inscrições e playlists
 
-1. Baixe `ravox-br.user.js` da release oficial e abra o arquivo no Violentmonkey ou Tampermonkey.
-2. Compare o SHA-256 do arquivo com o valor em `SHA256SUMS`, disponível na mesma release e no repositório. No PowerShell, use `Get-FileHash -Algorithm SHA256 ravox-br.user.js`.
-3. Desative qualquer cópia antiga ou duplicada do Ravox BR e recarregue o YouTube.
+## Instalação
 
-## Validação
+1. Instale uma extensão de usuárioscripts:
 
-A versão passou por 16 testes automatizados de sintaxe e lógica. Eles cobrem cancelamento de requisições, troca rápida de vídeo, SponsorBlock, anúncios, playlists, navegação, backup e privacidade do diagnóstico. Como o YouTube muda com frequência, o funcionamento também deve ser conferido no navegador após a instalação.
+   - Violentmonkey
+   - Tampermonkey
 
-## Créditos e licença
+2. Abra o arquivo `ravox-br.user.js`.
 
-- Tw0nin3 é o responsável pelo Ravox BR e por suas alterações.
-- O código é distribuído sob GPL-3.0-or-later. Consulte o texto em [LICENSE](LICENSE).
+3. Copie todo o conteúdo do arquivo.
+
+4. Crie um novo script na extensão escolhida.
+
+5. Apague o conteúdo padrão e cole o código do Ravox BR.
+
+6. Salve o script.
+
+7. Acesse o YouTube e recarregue a página.
+
+## Atualização
+
+1. Abra a extensão Violentmonkey ou Tampermonkey.
+2. Abra o script do Ravox BR.
+3. Substitua o código antigo pelo conteúdo atualizado de `ravox-br.user.js`.
+4. Salve o script.
+5. Recarregue o YouTube usando `Ctrl + F5`.
+
+## Pesquisa
+
+Ao digitar uma pesquisa, sugestões serão exibidas automaticamente.
+
+- `Seta para baixo`: próxima sugestão
+- `Seta para cima`: sugestão anterior
+- `Tab`: completa a sugestão selecionada
+- `Enter`: realiza a pesquisa
+- `Esc`: fecha as sugestões
+
+## Controles do player
+
+Os controles do player desaparecem automaticamente após alguns segundos sem movimento do mouse. Eles reaparecem quando o mouse é movimentado ou quando o player é acionado.
+
+Esse comportamento funciona tanto no modo normal quanto no modo de tela cheia.
+
+## Estrutura do projeto
+
+```text
+RavoxBR/
+├── ravox-br.user.js
+├── README.md
+├── LEIA-ME.txt
+└── SHA256SUMS
